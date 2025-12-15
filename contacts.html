@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+/* Optional: Style for contacts section */
+.contacts-section {
+    max-width: 600px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.section-title {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.contacts-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-item {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.contact-item a {
+    color: #1f2937;
+    text-decoration: none;
+}
+.contact-item a:hover {
+    color: #ffdd57;
+}
+    </style>
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="month.html">Key Events</a>
+    <a href="contacts.html">Contacts</a>
+</nav>
+    
+
+
+<div id="contacts" class="contacts-section" style="margin: 50px 20px;">
+  <h2 class="section-title">Contacts</h2>
+      <li class="contact-item" style="margin-top: 20px;">
+      <strong style="color: black;">Follow us:</strong>
+      <div style="margin-top: 10px;">
+  <ul class="contacts-list" style="list-style: none; padding: 0;">
+    <li class="contact-item" style="margin-bottom: 10px;">
+      <strong style="color: black;">Saranillo:</strong> 
+      <a href="tel:+1234567890" style="color: black;">+1 234 567 890</a>
+    </li>
+            
+        <a href="https://www.facebook.com/profile.php?id=61584310965285" target="_blank" style="margin-right: 15px; color: black; font-size: 24px;">
+          <i class="fab fa-facebook"></i>
+        </a>
+        
+        <a href="https://www.tiktok.com/@simon.saranillo    " target="_blank" style="margin-right: 15px; color: black; font-size: 24px;">
+          <i class="fab fa-tiktok"></i>
+        </a>
+        
+        <a href="https://instagram.com/your-instagram-username" target="_blank" style="color: black; font-size: 24px;">
+          <i class="fab fa-instagram"></i>
+        </a>
+    <li class="contact-item" style="margin-bottom: 10px;">
+      <strong style="color: black;">Sinahan:</strong> 
+      <a href="tel:+1987654321" style="color: black;">+1 987 654 321</a>
+    </li>
+            
+        <a href="https://www.facebook.com/francis.sinahan.5" target="_blank" style="margin-right: 15px; color: black; font-size: 24px;">
+          <i class="fab fa-facebook"></i>
+        </a>
+        
+        <a href="https://tiktok.com/@your-tiktok-username" target="_blank" style="margin-right: 15px; color: black; font-size: 24px;">
+          <i class="fab fa-tiktok"></i>
+        </a>
+        
+        <a href="https://instagram.com/your-instagram-username" target="_blank" style="color: black; font-size: 24px;">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+    </li>
+  </ul>
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="index.html" class="cosmic-button">Back to New Year Countdown</a>
+        </div>
+</div>
+  <script>
+    // Snow effect script
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let snowflakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Snowflake class
+    class Snowflake {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -canvas.height;
+        this.radius = Math.random() * 3 + 1;
+        this.speed = Math.random() * 1 + 0.5;
+        this.angle = Math.random() * Math.PI * 2;
+        this.size = this.radius;
+      }
+
+      update() {
+        this.y += this.speed;
+        this.x += Math.sin(this.angle) * 0.5;
+        if (this.y > canvas.height) {
+          this.reset();
+          this.y = -this.radius;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'white';
+        ctx.fill();
+      }
+    }
+
+    // Generate snowflakes
+    for (let i = 0; i < 100; i++) {
+      snowflakes.push(new Snowflake());
+    }
+
+    // Animation loop
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let snowflake of snowflakes) {
+        snowflake.update();
+        snowflake.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

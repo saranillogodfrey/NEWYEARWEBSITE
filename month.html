@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Month</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+
+/* ===== PARA SA MONTH HTML ===== */
+
+/* --- Global Variables, Fonts, and Animations --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+:root {
+    --primary-bg: #1e1e2c; 
+    --card-bg: #2a2a3e;     
+    --text-light: #e0e0f0;  
+    --accent-color: #a0a0ff;
+    --event-hover-bg: #3c3c5c;
+    --glow-color: #ff69b4; /* Hot Pink Glow */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--primary-bg); 
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-light);
+}
+
+/* --- 3D Parallax Setup (Pure CSS) --- */
+
+.parallax-wrapper {
+    /* Critical 3D properties */
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    perspective: 1px; /* Enables the 3D space */
+    perspective-origin: 50% 50%;
+}
+
+.parallax-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform-origin: 0 0;
+}
+
+/* Base Layer (Farthest back, largest Z-distance) */
+.layer-base {
+    background: 
+        /* Subtle repeating pattern of stars */
+        repeating-radial-gradient(circle, #ffffff33 0.5px, transparent 1px, transparent 80px),
+        /* Deep purple/black galaxy core */
+        radial-gradient(circle at center, #2c004c 0%, #0d0d1a 100%);
+    
+    background-size: 800px 800px, cover;
+    
+    /* Pushed far back (e.g., -10px) but scaled up (e.g., 11x) to fill the viewport */
+    transform: translateZ(-10px) scale(11); 
+    z-index: -1; 
+}
+
+/* Content Layer (Appears normal size) */
+.content-layer {
+    /* TranslateZ to 0 or very close to it */
+    transform: translateZ(0); 
+    position: relative;
+    padding: 30px;
+    z-index: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Header Styles (Animated Glow) --- */
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 10px rgba(160, 160, 255, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(160, 160, 255, 1.0), 0 0 10px #fff; }
+    100% { box-shadow: 0 0 10px rgba(160, 160, 255, 0.5); }
+}
+
+.report-header-cosmic {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 25px 50px;
+    margin-bottom: 60px;
+    max-width: 800px;
+    text-align: center;
+    border: 1px solid #3c3c5c;
+    animation: pulse-glow 5s infinite ease-in-out; /* Continuous Header Glow */
+}
+
+.report-header-cosmic h1 {
+    font-size: 3em; 
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 15px var(--accent-color); 
+}
+
+/* --- Timeline Grid Container & Card Styles --- */
+
+.timeline-container-cosmic {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.month-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(123, 67, 151, 0.4); 
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #3c3c5c;
+}
+
+.month-card:hover {
+    transform: scale(1.05) translateY(-5px); 
+    /* Aggressive hover glow */
+    box-shadow: 0 0 50px var(--glow-color), 0 0 20px var(--glow-color); 
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    height: 80px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.month-abbr {
+    opacity: 0.4;
+    font-size: 2em;
+}
+
+
+/* --- THE 12 COSMIC GRADIENTS (Complete List) --- */
+/* Q1 - Cool Tones */
+.jan-bg { background: linear-gradient(45deg, #4a00e0, #8e2de2); } 
+.feb-bg { background: linear-gradient(45deg, #d31027, #ea384d); } 
+.mar-bg { background: linear-gradient(45deg, #136a8a, #267871); } 
+
+/* Q2 - Bright/Warm Tones */
+.apr-bg { background: linear-gradient(45deg, #ff7e5f, #feb47b); } 
+.may-bg { background: linear-gradient(45deg, #43e97b, #38f9d7); } 
+.jun-bg { background: linear-gradient(45deg, #8a2387, #e94057); } 
+
+/* Q3 - Deep/Mysterious Tones */
+.jul-bg { background: linear-gradient(45deg, #00c6ff, #0072ff); } 
+.aug-bg { background: linear-gradient(45deg, #f7971e, #ffd200); } 
+.sep-bg { background: linear-gradient(45deg, #56ab2f, #a8e063); } 
+
+/* Q4 - Earthy/Holiday Tones */
+.oct-bg { background: linear-gradient(45deg, #4b134f, #c94b4b); } 
+.nov-bg { background: linear-gradient(45deg, #ba5370, #f4e2d8); } 
+.dec-bg { background: linear-gradient(45deg, #0f2027, #2c5364); } 
+
+
+/* --- Event List and Items --- */
+.event-list-cosmic {
+    padding: 15px 20px;
+    margin-top: auto;
+}
+
+.event-item-cosmic {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    text-decoration: none; 
+    color: var(--text-light);
+    border-bottom: 1px solid #3c3c5c;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.event-item-cosmic:hover {
+    background-color: var(--event-hover-bg);
+    box-shadow: inset 7px 0 0 0 var(--glow-color); /* Glow line indicator on hover */
+}
+
+.event-date {
+    font-size: 1.4em;
+    font-weight: 900;
+    color: #ffd700;
+    margin-right: 20px;
+    min-width: 40px;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+.arrow-icon {
+    font-size: 1.2em;
+    color: #ffd700;
+}
+
+/* --- Footer --- */
+.report-footer-cosmic {
+    margin-top: 50px;
+    padding: 15px 40px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    font-size: 0.8em;
+    color: #9090c0;
+    box-shadow: 0 0 15px rgba(123, 67, 151, 0.8);
+}
+
+
+
+
+
+
+
+
+
+
+/* Popup Box */
+.box {
+  display: none;                 /* hidden by default */
+  position: fixed;               /* stay on top of everything */
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;                  /* slightly wider */
+  padding: 20px;
+  background: linear-gradient(135deg, #3c3c5c, #1e1e2c); /* darker gradient */
+  border: 2px solid #ff69b4;     /* accent border */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  z-index: 2000;                  /* higher than everything */
+  text-align: center;
+  color: #ffffff;
+  animation: fadeIn 0.3s ease-in-out;
+    z-index: 9999; /* Very high */
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  100% { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Close button */
+#close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #ff69b4;
+  transition: color 0.2s;
+}
+
+#close-btn:hover {
+  color: #ff0000;
+}
+
+.box p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 20px;
+  color: #ffffff;
+}
+.truncated {
+  width: 300px; /* or whatever width you want */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer; /* to indicate it's clickable */
+}
+    </style>
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="month.html">Key Events</a>
+        <a href="contacts.html">Contacts</a>
+    </nav>
+
+    <div class="parallax-wrapper"> 
+        
+        <div class="parallax-layer layer-base"></div>
+
+        <div class="parallax-layer content-layer">
+            
+            <header class="report-header-cosmic">
+                <div class="header-content">
+                    <h1>Year in Events: What's Happening 2025</h1>
+                    <p>Discover the Most Exciting Events of the Year</p>
+                </div>
+            </header>
+
+            <main class="timeline-container-cosmic">
+
+                <section class="month-card">
+                    <div class="month-header jan-bg">
+                        <span class="month-name">JANUARY</span>
+                        <span class="month-abbr">JAN</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">09</span>
+                            <p class="event-desc expandable" data-fulltext="Millions of devotees participated in Manila’s annual procession. Social media was flooded with videos showing the massive crowd, intense devotion, and dramatic moments of devotees trying to touch the statue, making it one of the most viral events of the month" data-truncated="Black Nazarene Traslacion...">Black Nazarene Traslacion...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header feb-bg">
+                        <span class="month-name">FEBRUARY</span>
+                        <span class="month-abbr">FEB</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Filipinos shared throwback photos, videos, and personal stories from the 1986 revolution. Online debates about democracy and political history went viral nationwide."  data-truncated="EDSA People Power Anniversary">EDSA People Power Anniversary...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+                
+                <section class="month-card">
+                    <div class="month-header mar-bg">
+                        <span class="month-name">MARCH</span>
+                        <span class="month-abbr">MAR</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">22</span>
+                            <p class="event-desc expandable" data-fulltext="Videos of jeepney drivers protesting the modernization program went viral. Commuters shared their struggles, sparking nationwide discussions about public transportation and livelihoods." data-truncated="Jeepney Modernization Controversy... ">Jeepney Modernization Controversy...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+                
+                <section class="month-card">
+                    <div class="month-header apr-bg">
+                        <span class="month-name">APRIL</span>
+                        <span class="month-abbr">APR</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">13-20</span>
+                            <p class="event-desc expandable" data-fulltext="Viral posts showed heavy traffic, crowded bus and ferry terminals, religious rituals, and beach trips. The combination of devotion and travel chaos made it highly shareable online." data-truncated="Holy Week Travel & Traditions...">Holy Week Travel & Traditions...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+                
+                <section class="month-card">
+                    <div class="month-header may-bg">
+                        <span class="month-name">MAY</span>
+                        <span class="month-abbr">MAY</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Election results, political memes, candidate speeches, and social media debates dominated the feeds. Viral videos of rallies, vote counting, and heated public reactions captured nationwide attention."  data-truncated="Midterm Elections...">Midterm Elections...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header jun-bg">
+                        <span class="month-name">JUNE</span>
+                        <span class="month-abbr">JUN</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Patriotic posts, parades, and flag-raising ceremonies went viral. People shared videos and photos celebrating Filipino identity and historical milestones."  data-truncated="Independence Day Celebrations...">Independence Day Celebrations...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header jul-bg">
+                        <span class="month-name">JULY</span>
+                        <span class="month-abbr">JUL</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Key statements from the President and public reactions were widely shared. Memes, highlights, and commentary spread rapidly on social media."  data-truncated="State of the Nation Address (SONA)...">State of the Nation Address (SONA)...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header aug-bg">
+                        <span class="month-name">AUGUST</span>
+                        <span class="month-abbr">AUG</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Colorful street dances, cultural performances, and festival costumes from Davao City went viral, showcasing Mindanao’s culture and attracting nationwide attention."  data-truncated="Kadayawan Festival...">Kadayawan Festival...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header sep-bg">
+                        <span class="month-name">SEPTEMPBER</span>
+                        <span class="month-abbr">SEP</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">30</span>
+                            <p class="event-desc expandable" data-fulltext="On September 30, 2025, a magnitude 6.9 earthquake struck Northern Cebu, heavily affecting Bogo City and parts of Cebu City. Videos of shaking buildings, people evacuating, and damaged houses went viral.
+* Casualties: Approximately 79 people killed, over 1,200 injured
+* Damage: Dozens of houses collapsed, major cracks in roads, temporary power and communication outages, and thousands evacuated.The social media buzz was intense, as eyewitnesses shared real-time videos and updates."  data-truncated="Strong Earthquake in Cebu...">Strong Earthquake in Cebu...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header oct-bg">
+                        <span class="month-name">OCTOBER</span>
+                        <span class="month-abbr">OCT</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="The colorful festival in Bacolod City trended online, with videos of smiling masks, street performances, and dancing crowds. Posts highlighting the city’s “Festival of Smiles” went viral nationwide."  data-truncated="MassKara Festival...">MassKara Festival...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="month-card">
+                    <div class="month-header nov-bg">
+                        <span class="month-name">NOVEMBER</span>
+                        <span class="month-abbr">NOV</span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Two typhoons struck the Philippines back-to-back, causing massive flooding and destruction. Viral videos showed strong winds, submerged homes, rescue operations, and evacuations.
+* Casualties: Hundreds dead or missing, many injured
+* Damage: Thousands of homes destroyed or damaged, widespread power outages, displaced communities, and flooded roads.The typhoons dominated social media, news, and public discussion throughout the month."  data-truncated="Two Powerful Typhoons...">Two Powerful Typhoons...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+
+                                <section class="month-card">
+                    <div class="month-header dec-bg">
+                        <span class="month-name">DECEMBER</span>
+                        <span class="month-abbr">DEC    </span>
+                    </div>
+                    <div class="event-list-cosmic">
+                        <a href="#" class="event-item-cosmic">
+                            <span class="event-date">25</span>
+                            <p class="event-desc expandable" data-fulltext="Filipino families shared festive photos, videos of decorations, church attendance, and noche buena preparations. Social media was filled with holiday cheer, trending hashtags, and heartwarming family stories."  data-truncated="Christmas Season & Simbang Gabi...">Christmas Season & Simbang Gabi...</p>
+                            <span class="arrow-icon">&gt;</span>
+                        </a>
+                    </div>
+                </section>
+                </main>
+
+            <footer class="report-footer-cosmic">
+                <p>&copy; 2025 New Year Countdown & Events. All rights reserved.</p>
+            </footer>
+      <div class="box" id="event-box">
+  <span id="close-btn">&times;</span>
+  <p id="box-text">This text will change when clicking ansad event</p>
+</div>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <a href="index.html" class="cosmic-button">Back to New Year Countdown</a>
+    </div>
+
+
+<script>
+const events = document.querySelectorAll('.event-item-cosmic');
+const box = document.getElementById('event-box');
+const boxText = document.getElementById('box-text');
+const closeBtn = document.getElementById('close-btn');
+
+events.forEach(event => {
+  event.addEventListener('click', function(e) {
+    e.preventDefault();
+
+    const eventItem = e.target.closest('.event-item-cosmic');
+    if (!eventItem) return;
+
+    const desc = eventItem.querySelector('.event-desc').textContent;
+    boxText.textContent = desc;
+
+    box.style.display = 'block';
+  });
+});
+
+closeBtn.addEventListener('click', () => {
+  box.style.display = 'none';
+});
+
+
+
+
+
+
+// Select all elements with class 'expandable'
+const expandableElements = document.querySelectorAll('.expandable');
+
+expandableElements.forEach(elem => {
+  elem.addEventListener('click', () => {
+    // Check if it is truncated
+    if (elem.classList.contains('truncated')) {
+      // Show full text
+      elem.textContent = elem.getAttribute('data-fulltext');
+      elem.classList.remove('truncated');
+    } else {
+      // Show truncated text
+      // You can store the truncated version in a data attribute if needed
+      // For simplicity, just hardcode or generate it
+      // For now, assuming you want to restore the original truncated text:
+      // You might want to store the truncated text in a data attribute for easy toggle
+      // Example:
+      // elem.textContent = elem.getAttribute('data-truncatedtext');
+
+      // Alternatively, just hardcode the truncated version here
+      
+      elem.classList.add('truncated');
+    }
+  });
+});
+    // Snow effect script
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let snowflakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Snowflake class
+    class Snowflake {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -canvas.height;
+        this.radius = Math.random() * 3 + 1;
+        this.speed = Math.random() * 1 + 0.5;
+        this.angle = Math.random() * Math.PI * 2;
+        this.size = this.radius;
+      }
+
+      update() {
+        this.y += this.speed;
+        this.x += Math.sin(this.angle) * 0.5;
+        if (this.y > canvas.height) {
+          this.reset();
+          this.y = -this.radius;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'white';
+        ctx.fill();
+      }
+    }
+
+    // Generate snowflakes
+    for (let i = 0; i < 100; i++) {
+      snowflakes.push(new Snowflake());
+    }
+
+    // Animation loop
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let snowflake of snowflakes) {
+        snowflake.update();
+        snowflake.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+
+</body>
+</html>

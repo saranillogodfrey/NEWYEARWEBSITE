@@ -1,0 +1,311 @@
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar a:hover {
+    color: #ffdd57;
+}
+
+/* ===== BODY ===== */
+body {
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    margin: 0;
+    padding: 80px 1rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(255,255,255,0.8);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== TEXT ===== */
+.title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+.hint {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* ===== DISC ===== */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.disc {
+    width: 250px;
+    height: 250px;
+    background-image: url('disc.webp');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    cursor: pointer;
+    animation: spin 4s linear infinite;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 0 10px rgba(255,255,255,0.5);
+}
+
+.disc:hover {
+    transform: scale(1.05);
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.countdown-box {
+    background: rgba(0,0,0,0.7);
+    color: #ffdd57;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 70px;
+}
+
+.number {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.label {
+    font-size: 0.9rem;
+}
+
+    /* Style for the snow canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+
+
+/* ===== PARA SA MONTH HTML ===== */
+
+/* --- Global Variables, Fonts, and Animations --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+:root {
+    --primary-bg: `#1e1e2c; 
+    --card-bg: #2a2a3e;     
+    --text-light: #e0e0f0;  
+    --accent-color: #a0a0ff;
+    --event-hover-bg: #3c3c5c;
+    --glow-color: #ff69b4; /* Hot Pink Glow */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--primary-bg); 
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-light);
+}
+
+
+/* --- Header Styles (Animated Glow) --- */
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 10px rgba(160, 160, 255, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(160, 160, 255, 1.0), 0 0 10px #fff; }
+    100% { box-shadow: 0 0 10px rgba(160, 160, 255, 0.5); }
+}
+
+.report-header-cosmic {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 25px 50px;
+    margin-bottom: 60px;
+    max-width: 800px;
+    text-align: center;
+    border: 1px solid #3c3c5c;
+    animation: pulse-glow 5s infinite ease-in-out; /* Continuous Header Glow */
+}
+
+.report-header-cosmic h1 {
+    font-size: 3em; 
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 15px var(--accent-color); 
+}
+
+/* --- Timeline Grid Container & Card Styles --- */
+
+.timeline-container-cosmic {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.month-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(123, 67, 151, 0.4); 
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #3c3c5c;
+}
+
+.month-card:hover {
+    transform: scale(1.05) translateY(-5px); 
+    /* Aggressive hover glow */
+    box-shadow: 0 0 50px var(--glow-color), 0 0 20px var(--glow-color); 
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    height: 80px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.month-abbr {
+    opacity: 0.4;
+    font-size: 2em;
+}
+
+
+/* --- THE 12 COSMIC GRADIENTS (Complete List) --- */
+/* Q1 - Cool Tones */
+.jan-bg { background: linear-gradient(45deg, #4a00e0, #8e2de2); } 
+.feb-bg { background: linear-gradient(45deg, #d31027, #ea384d); } 
+.mar-bg { background: linear-gradient(45deg, #136a8a, #267871); } 
+
+/* Q2 - Bright/Warm Tones */
+.apr-bg { background: linear-gradient(45deg, #ff7e5f, #feb47b); } 
+.may-bg { background: linear-gradient(45deg, #43e97b, #38f9d7); } 
+.jun-bg { background: linear-gradient(45deg, #8a2387, #e94057); } 
+
+/* Q3 - Deep/Mysterious Tones */
+.jul-bg { background: linear-gradient(45deg, #00c6ff, #0072ff); } 
+.aug-bg { background: linear-gradient(45deg, #f7971e, #ffd200); } 
+.sep-bg { background: linear-gradient(45deg, #56ab2f, #a8e063); } 
+
+/* Q4 - Earthy/Holiday Tones */
+.oct-bg { background: linear-gradient(45deg, #4b134f, #c94b4b); } 
+.nov-bg { background: linear-gradient(45deg, #ba5370, #f4e2d8); } 
+.dec-bg { background: linear-gradient(45deg, #0f2027, #2c5364); } 
+
+
+/* --- Event List and Items --- */
+.event-list-cosmic {
+    padding: 15px 20px;
+}
+
+.event-item-cosmic {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    text-decoration: none; 
+    color: var(--text-light);
+    border-bottom: 1px solid #3c3c5c;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.event-item-cosmic:hover {
+    background-color: var(--event-hover-bg);
+    box-shadow: inset 7px 0 0 0 var(--glow-color); /* Glow line indicator on hover */
+}
+
+.event-date {
+    font-size: 1.4em;
+    font-weight: 900;
+    color: #ffd700;
+    margin-right: 20px;
+    min-width: 40px;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+.arrow-icon {
+    font-size: 1.2em;
+    color: #ffd700;
+}
+
+/* --- Footer --- */
+.report-footer-cosmic {
+    margin-top: 50px;
+    padding: 15px 40px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    font-size: 0.8em;
+    color: #9090c0;
+    box-shadow: 0 0 15px rgba(123, 67, 151, 0.8);
+}
+
+
+/* Add this to your style.css or inside a <style> tag in <head> */
+.cosmic-button {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 1.2em;
+  font-family: 'Roboto', sans-serif;
+  color: #fff;
+  background: linear-gradient(45deg, #4a00e0, #8e2de2);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(255, 126, 95, 0.7);
+  transition: all 0.3s ease;
+}
+
+.cosmic-button:hover {
+  box-shadow: 0 0 30px rgba(255, 126, 95, 1), inset 0 0 10px rgba(255, 126, 95, 1);
+  transform: scale(1.05);
+}

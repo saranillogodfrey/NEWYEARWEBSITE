@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body {
+  margin: 0;
+  height: 100vh;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 100px);
+  gap: 20px;
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  background: #4CAF50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border-radius: 6px;
+}
+.container {
+  text-align: center;
+}
+
+.box {
+  margin-top: 15px;
+  width: 200px;
+  height: 100px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+    </style>
+</head>
+<body>
+    
+    <div class="wrapper">
+  <div class="grid">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+  </div>
+</div>
+<div class="container">
+  <a href="#" id="link">Click here</a>
+
+  <div id="box" class="box">
+    <!-- Text will appear here -->
+     <p>dsadasdasda</p>
+  </div>
+</div>
+<script>
+document.getElementById("link").addEventListener("click", function(e) {
+  e.preventDefault(); // stop page jump
+  document.getElementById("box").textContent = "Hello! Text appears here.";
+});
+let visible = false;
+
+document.getElementById("link").addEventListener("click", function(e) {
+  e.preventDefault();
+  const box = document.getElementById("box");
+  visible = !visible;
+  box.textContent = visible ? "Hello! Text appears here." : "";
+});
+
+</script>
+
+</body>
+</html>
